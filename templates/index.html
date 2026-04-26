@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TaleemTrack AI</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+}
+
+.main {
+    width: 60%;
+    max-width: 800px;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 20px;
+    animation: fadeIn 1s ease-in;
+}
+
+form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+input, button {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    background: #ff7e5f;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #feb47b;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    animation: slideUp 0.5s ease;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background: rgba(255,255,255,0.2);
+}
+
+.actions a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: #ffd369;
+    font-weight: bold;
+}
+
+.done {
+    text-decoration: line-through;
+    color: #90ee90;
+}
+
+@keyframes fadeIn {
+    from {opacity:0}
+    to {opacity:1}
+}
+
+@keyframes slideUp {
+    from {transform: translateY(20px); opacity:0}
+    to {transform: translateY(0); opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+<h1>TaleemTrack AI</h1>
+
+<form action="/add" method="post">
+    <input type="text" name="subject" placeholder="Subject" required>
+    <input type="number" name="hours" placeholder="Hours" required>
+    <input type="date" name="date" required>
+    <button>Add Task</button>
+</form>
+
+{% for task in tasks %}
+<div class="card">
+    <h3 class="{% if task[4]=='Done' %}done{% endif %}">{{ task[1] }}</h3>
+    <p>⏱ {{ task[2] }} hours</p>
+    <p>📅 {{ task[3] }}</p>
+    <p>🤖 {{ ai(task[1], task[2]) }}</p>
+    
+    <div class="actions">
+        <a href="/complete/{{ task[0] }}">✔ Done</a>
+        <a href="/delete/{{ task[0] }}">❌ Delete</a>
+    </div>
+</div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>
